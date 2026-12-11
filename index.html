@@ -153,13 +153,14 @@
 
   /* ---- the table ---- */
   const D = [
-    ['mezze.jpg', 'Lebanese breakfast', 'فطور لبناني', 'Eggs, labneh, olives and hot bread, the way it should be.', 'بيض، لبنة، زيتون وخبز سخن، متل ما لازم يكون.'],
-    ['dough.jpg', 'Wood-fired manakish', 'مناقيش عالحطب', 'Fresh dough, straight into the fire.', 'عجينة طازة، عالنار دغري.'],
-    ['pizza.jpg', 'Pepperoni pizza', 'بيتزا بيبروني', 'Blistered crust, melted cheese, crispy pepperoni.', 'عجينة مقرمشة، جبنة دايبة وبيبروني.'],
-    ['drink.jpg', 'Fresh lemonade', 'ليموناضة طازة', 'Lemon, mint and ice. For the long nights.', 'حامض، نعنع وتلج. للسهرات الطويلة.'],
-    ['inside2.jpg', 'The dining room', 'الصالة', 'Rattan lights, soft chairs, room for everyone.', 'تريّات خيزران، كراسي مريحة، ومطرح للكل.']];
+    ['mashewe-mix-grill-platter', 'Mixed grill', 'مشاوي مشكّلة', 'Taouk, kafta and kebab, straight off the charcoal.', 'طاووق، كفتة وكباب، عالفحم دغري.'],
+    ['pizza-pepperoni', 'Pepperoni pizza', 'بيتزا بيبروني', 'Wood-fired crust, melted cheese, crispy pepperoni.', 'عجينة عالحطب، جبنة دايبة وبيبروني مقرمش.'],
+    ['trio-hummus', 'Hummus trio', 'تريو حمص', 'Classic, spicy and pesto. Bring bread.', 'عادي، حرّ وبيستو. جيب معك خبز.'],
+    ['tabouleh', 'Tabouleh', 'تبولة', 'Parsley, lemon and good oil. Done right.', 'بقدونس، حامض وزيت طيّب. متل ما لازم.'],
+    ['dessert-knefeh', 'Knefeh', 'كنافة', 'Warm, cheesy, soaked in syrup.', 'سخنة، بالجبنة، وغرقانة قطر.'],
+    ['fresh-pomegranate', 'Fresh pomegranate', 'رمان فريش', 'Squeezed to order. For the long nights.', 'معصور عالطلب. للسهرات الطويلة.']];
   function dishes() {
-    $('#track').innerHTML = D.map((d, i) => `<article class="dish"><div class="ph"><img src="assets/img/${d[0]}" alt="" loading="lazy"><span class="no">0${i + 1}</span></div><h3>${lang === 'ar' ? d[2] : d[1]}</h3><p>${lang === 'ar' ? d[4] : d[3]}</p></article>`).join('')
+    $('#track').innerHTML = D.map((d, i) => `<article class="dish"><div class="ph"><img src="assets/menu/${d[0]}.webp" alt="${lang === 'ar' ? d[2] : d[1]}" loading="lazy"><span class="no">0${i + 1}</span></div><h3>${lang === 'ar' ? d[2] : d[1]}</h3><p>${lang === 'ar' ? d[4] : d[3]}</p></article>`).join('')
       + `<div class="dish end"><b>${tx('moreB', 'And so much more.')}</b><a class="btn" href="menu/index.html">${tx('more', 'Full menu')}</a></div>`;
   }
   const th = $('#th'), tr = $('#track'), tpi = $('#tpi'); let maxX = 0;
