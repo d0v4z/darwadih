@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('dw-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-<link rel="stylesheet" href="assets/dw.css?v=3">
+<link rel="stylesheet" href="assets/dw.css?v=4">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -34,7 +34,7 @@
   <div class="hc">
     <img class="lg" src="assets/img/logo-cream.png" alt="Dar Wadih · دار وديع">
     <p class="by" data-i="by">by Wadih El Cheikh</p>
-    <h1 data-i="tag">Your next favorite table starts here.</h1>
+    <h1 class="mw"><span>معلمكم وصل</span><small data-i="mwS">The Maestro has arrived</small></h1>
   </div>
   <div class="hb">
     <div class="meta"><b data-i="loc">Antelias</b> · <span data-i="hrs">Daily 12 PM – 6 AM</span><br><span class="ltr" style="direction:ltr;unicode-bidi:isolate">81 92 8888</span></div>
@@ -150,7 +150,7 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, WA = '96181928888';
   /* ---- language ---- */
   const AR = {
-    nHouse: 'الدار', nTable: 'الطاولة', nSong: 'الأغنية', nMenu: 'المنيو', reserve: 'احجز', reserveT: 'احجز طاولة', by: 'من وديع الشيخ', tag: 'طاولتك المفضّلة الجاية بتبلّش من هون.',
+    nHouse: 'الدار', nTable: 'الطاولة', nSong: 'الأغنية', nMenu: 'المنيو', reserve: 'احجز', reserveT: 'احجز طاولة', by: 'من وديع الشيخ', mwS: 'وديع الشيخ ناطركن بأنطلياس',
     loc: 'أنطلياس', hrs: 'كل يوم ١٢ الضهر – ٦ الصبح', scroll: 'انزل',
     hK: 'الدار', hH1: 'بيت لبناني،', hH2: '<em>مفتوح للصبح.</em>', hP: 'ضو دافي، طاولات طويلة، والأكل يلّي ربينا عليه. دار وديع بيتك بالليل: تعا عالغدا، ضلّ عالمازة، وفلّ لمّا تطلع الشمس.',
     host: 'صاحب الدار', n1: 'ساعة باليوم', n2: 'أيام بالجمعة', n3: 'حضروا الافتتاح',
@@ -223,10 +223,10 @@
 
   /* ---- motion ---- */
   if (!RM) {
-    const hc = $('.hc'), hv = $('#hv'), po = $('#po'), sbg = $('.sbg'), song = $('.song');
+    const hv = $('#hv'), po = $('#po'), sbg = $('.sbg'), song = $('.song');
     let last = scrollY, vel = 0, raf = 0;
     const frame = () => { raf = 0; const y = scrollY, h = innerHeight;
-      const p = Math.min(1, y / h); hc.style.transform = `translate3d(0,${p * 140}px,0)`; hc.style.opacity = 1 - p * 1.3;
+      const p = Math.min(1, y / h);
       const sc = 1.06 + p * .12; hv.style.scale = sc; po.style.scale = sc;
       vel += ((y - last) - vel) * .2; last = y; document.documentElement.style.setProperty('--sk', Math.max(-8, Math.min(8, vel * .25)).toFixed(2) + 'deg');
       const r = song.getBoundingClientRect(); sbg.style.transform = `translate3d(${((r.top / h) * 18).toFixed(2)}%,0,0)`;

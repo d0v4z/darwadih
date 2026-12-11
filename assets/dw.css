@@ -255,5 +255,13 @@ iframe.lite{cursor:auto}
 .info a:hover{background:rgba(239,227,196,.04)}
 .foot img{opacity:0;transform:scale(.9);transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
 .foot.in img{opacity:1;transform:none}
-.hero .hc{will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.slg .row,.tt,.dish,.info>*,.foot img{opacity:1!important;transform:none!important}.dish .ph:after{display:none}.slg .rt{animation:none}}
+.hc h1.mw{letter-spacing:0;text-transform:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hc h1.mw span{font:700 clamp(54px,8vw,120px)/1.1 var(--ar);color:var(--cr2);filter:drop-shadow(0 6px 30px rgba(0,0,0,.55));background:linear-gradient(100deg,var(--cr2) 40%,var(--br2) 50%,var(--cr2) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shn 5s 3s ease-in-out infinite}
+.hc h1.mw small{font:400 clamp(12px,1vw,15px)/1.5 var(--b);letter-spacing:.32em;text-transform:uppercase;color:var(--cr)}
+[lang=ar] .hc h1.mw small{letter-spacing:0;font-family:var(--ar);font-size:clamp(17px,1.5vw,22px)}
+@keyframes shn{0%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+@media (max-width:760px){.hc .lg{width:min(56vw,240px)}}
+.hc{padding-top:70px;padding-bottom:clamp(100px,14vh,150px)}
+@media (max-width:760px){.hc{padding-bottom:clamp(170px,26vh,230px)}.hc h1.mw span{font-size:clamp(48px,14vw,72px)}}
+@media (max-height:720px) and (max-width:760px){.hc .lg{width:min(46vw,190px)}.hc .by{margin-top:14px}}
