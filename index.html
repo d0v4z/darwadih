@@ -43,12 +43,6 @@
   </div>
 </section>
 
-<!-- slogans -->
-<section class="slg" aria-label="Wadih El Cheikh">
-  <div class="row a" aria-hidden="true"><div class="rt"></div></div>
-  <div class="row b" aria-hidden="true"><div class="rt"></div></div>
-  <p class="sr">معلمكم وصل · The Maestro has arrived</p>
-</section>
 
 <!-- 2 · the house -->
 <section class="house" id="house">
@@ -203,18 +197,11 @@
 
   /* ---- reveal ---- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
-  $$('.fd,.m,.stack,.rvb,.slg,.track,.song,.info,.foot,.tt').forEach(el => io.observe(el));
+  $$('.fd,.m,.stack,.rvb,.track,.song,.info,.foot,.tt').forEach(el => io.observe(el));
   /* parallax on the house photos */
   const st = $('#stack'); addEventListener('scroll', () => { const r = st.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
     st.querySelector('.b').style.translate = `0 ${(p * -50).toFixed(1)}px`; }, { passive: true });
 
-
-  /* ---- slogans ---- */
-  const SA = ['معلمكم وصل', 'المعلم', 'زلزال', 'قهر قهر', 'سهرة، أكل وطرب', 'للصبح'];
-  const SB = ['The Maestro has arrived', 'Mezze · Grill · Tarab', 'Antelias, till 6 AM', 'Aher Aher, out now', 'Your table is waiting'];
-  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12 6.4-.6 11.4-5.6 12-12z"/></svg>';
-  const run = a => { const one = a.map(t => `<span>${t}</span>${star}`).join(''); return `<div class="g">${one}</div><div class="g">${one}</div>`; };
-  $('.slg .a .rt').innerHTML = run(SA); $('.slg .b .rt').innerHTML = run(SB);
 
   /* ---- song: load YouTube only on tap ---- */
   $('#lite').addEventListener('click', e => { const b = e.currentTarget;
