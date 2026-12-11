@@ -15,13 +15,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('dw-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
-<link rel="stylesheet" href="assets/dw.css?v=2">
+<link rel="stylesheet" href="assets/dw.css?v=3">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
-  <nav class="l"><a href="#house" data-i="nHouse">The House</a><a href="#table" data-i="nTable">The Table</a><a href="menu/index.html" data-i="nMenu">Menu</a></nav>
+  <nav class="l"><a href="#house" data-i="nHouse">The House</a><a href="#table" data-i="nTable">The Table</a><a href="#song" data-i="nSong">The Song</a><a href="menu/index.html" data-i="nMenu">Menu</a></nav>
   <a href="#top" aria-label="Dar Wadih"><img class="mk" src="assets/img/logo-cream.png" alt="Dar Wadih"></a>
   <div class="r"><button class="lng" type="button" id="lng">عربي</button><a class="btn sm" href="#reserve" data-i="reserve">Reserve</a></div>
 </header>
@@ -41,6 +41,13 @@
     <div class="scr"><i></i><span data-i="scroll">Scroll</span></div>
     <a class="btn f" href="#reserve" data-i="reserveT">Reserve a table</a>
   </div>
+</section>
+
+<!-- slogans -->
+<section class="slg" aria-label="Wadih El Cheikh">
+  <div class="row a" aria-hidden="true"><div class="rt"></div></div>
+  <div class="row b" aria-hidden="true"><div class="rt"></div></div>
+  <p class="sr">معلمكم وصل · The Maestro has arrived</p>
 </section>
 
 <!-- 2 · the house -->
@@ -78,7 +85,29 @@
   </div>
 </section>
 
-<!-- 4 · reserve -->
+<!-- 4 · the song -->
+<section class="song" id="song">
+  <div class="sbg" aria-hidden="true">قهر قهر</div>
+  <div class="wrap sg">
+    <div class="st">
+      <span class="kick fd" data-i="sK">New from Wadih</span>
+      <h2 class="h2"><span class="m"><span data-i="sH1">Haven't heard it</span></span><span class="m"><span data-i="sH2"><em>yet?</em></span></span></h2>
+      <p class="sn fd" style="--i:1"><span class="ar">قهر قهر</span><span class="en">Aher Aher</span></p>
+      <p class="p fd" style="--i:2" data-i="sP">The new one from Wadih El Cheikh. Press play, turn it up, then come hear it live at the house.</p>
+      <div class="eq fd" style="--i:3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a class="yt fd" style="--i:4" href="https://www.youtube.com/watch?v=GK63Ow57SZg" target="_blank" rel="noopener" data-i="sYt">Watch on YouTube ↗</a>
+    </div>
+    <div class="sv fd" style="--i:1">
+      <div class="vinyl" aria-hidden="true"><div class="lbl"><img src="assets/img/icon.png" alt=""></div></div>
+      <button class="lite" id="lite" type="button" aria-label="Play Aher Aher on YouTube">
+        <img src="https://i.ytimg.com/vi/GK63Ow57SZg/hqdefault.jpg" alt="Wadih El Cheikh, Aher Aher music video" loading="lazy">
+        <span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · reserve -->
 <section class="res" id="reserve">
   <div class="bgp"></div>
   <div class="wrap">
@@ -121,7 +150,7 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, WA = '96181928888';
   /* ---- language ---- */
   const AR = {
-    nHouse: 'الدار', nTable: 'الطاولة', nMenu: 'المنيو', reserve: 'احجز', reserveT: 'احجز طاولة', by: 'من وديع الشيخ', tag: 'طاولتك المفضّلة الجاية بتبلّش من هون.',
+    nHouse: 'الدار', nTable: 'الطاولة', nSong: 'الأغنية', nMenu: 'المنيو', reserve: 'احجز', reserveT: 'احجز طاولة', by: 'من وديع الشيخ', tag: 'طاولتك المفضّلة الجاية بتبلّش من هون.',
     loc: 'أنطلياس', hrs: 'كل يوم ١٢ الضهر – ٦ الصبح', scroll: 'انزل',
     hK: 'الدار', hH1: 'بيت لبناني،', hH2: '<em>مفتوح للصبح.</em>', hP: 'ضو دافي، طاولات طويلة، والأكل يلّي ربينا عليه. دار وديع بيتك بالليل: تعا عالغدا، ضلّ عالمازة، وفلّ لمّا تطلع الشمس.',
     host: 'صاحب الدار', n1: 'ساعة باليوم', n2: 'أيام بالجمعة', n3: 'حضروا الافتتاح',
@@ -130,7 +159,7 @@
     fN: 'الاسم', fP: 'الرقم', fD: 'التاريخ', fT: 'الساعة', fG: 'عدد الأشخاص', fS: 'القعدة', sIn: 'جوّا', sOut: 'التراس', fO: 'مناسبة أو طلب', fOp: 'عيد ميلاد، قرنة هادية، كرسي للولد…',
     fNote: 'طلبك بينفتح عالواتساب، ومنردّ لنأكّدلك الطاولة.', fSend: 'اطلب طاولة',
     iL: 'لاقينا', iLv: 'أنطلياس، لبنان', iH: 'مفتوح', iHv: 'كل يوم · ١٢ الضهر – ٦ الصبح', iC: 'اتصل',
-    byY: 'Demo by <a href="https://www.instagram.com/yallawebsite/" target="_blank" rel="noopener">Yalla Website</a>', more: 'المنيو الكامل', moreB: 'وفي أكتر بكتير.'
+    byY: 'Demo by <a href="https://www.instagram.com/yallawebsite/" target="_blank" rel="noopener">Yalla Website</a>', more: 'المنيو الكامل', sK: 'جديد وديع', sH1: 'لسّا ما', sH2: '<em>سمعتها؟</em>', sP: 'الجديدة من وديع الشيخ. كبّس play، علّي الصوت، وتعا اسمعها لايف بالدار.', sYt: 'شوفها عيوتيوب ↗', moreB: 'وفي أكتر بكتير.'
   };
   let lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
   const tx = (k, en) => lang === 'ar' && AR[k] != null ? AR[k] : en;
@@ -160,8 +189,8 @@
     ['dessert-knefeh', 'Knefeh', 'كنافة', 'Warm, cheesy, soaked in syrup.', 'سخنة، بالجبنة، وغرقانة قطر.'],
     ['fresh-pomegranate', 'Fresh pomegranate', 'رمان فريش', 'Squeezed to order. For the long nights.', 'معصور عالطلب. للسهرات الطويلة.']];
   function dishes() {
-    $('#track').innerHTML = D.map((d, i) => `<article class="dish"><div class="ph"><img src="assets/menu/${d[0]}.webp" alt="${lang === 'ar' ? d[2] : d[1]}" loading="lazy"><span class="no">0${i + 1}</span></div><h3>${lang === 'ar' ? d[2] : d[1]}</h3><p>${lang === 'ar' ? d[4] : d[3]}</p></article>`).join('')
-      + `<div class="dish end"><b>${tx('moreB', 'And so much more.')}</b><a class="btn" href="menu/index.html">${tx('more', 'Full menu')}</a></div>`;
+    $('#track').innerHTML = D.map((d, i) => `<article class="dish" style="--d:${i}"><div class="ph"><img src="assets/menu/${d[0]}.webp" alt="${lang === 'ar' ? d[2] : d[1]}" loading="lazy"><span class="no">0${i + 1}</span></div><h3>${lang === 'ar' ? d[2] : d[1]}</h3><p>${lang === 'ar' ? d[4] : d[3]}</p></article>`).join('')
+      + `<div class="dish end" style="--d:${D.length}"><b>${tx('moreB', 'And so much more.')}</b><a class="btn" href="menu/index.html">${tx('more', 'Full menu')}</a></div>`;
   }
   const th = $('#th'), tr = $('#track'), tpi = $('#tpi'); let maxX = 0;
   function layout() { maxX = Math.max(0, tr.scrollWidth - innerWidth); if (innerWidth > 760) th.style.height = (innerHeight + maxX * 1.1) + 'px'; else th.style.height = ''; tick(); }
@@ -174,10 +203,45 @@
 
   /* ---- reveal ---- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
-  $$('.fd,.m,.stack,.rvb').forEach(el => io.observe(el));
+  $$('.fd,.m,.stack,.rvb,.slg,.track,.song,.info,.foot,.tt').forEach(el => io.observe(el));
   /* parallax on the house photos */
   const st = $('#stack'); addEventListener('scroll', () => { const r = st.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
     st.querySelector('.b').style.translate = `0 ${(p * -50).toFixed(1)}px`; }, { passive: true });
+
+
+  /* ---- slogans ---- */
+  const SA = ['معلمكم وصل', 'المعلم', 'زلزال', 'قهر قهر', 'أنا الرمح', 'سهرة، أكل وطرب', 'للصبح'];
+  const SB = ['The Maestro has arrived', 'Mezze · Grill · Tarab', 'Antelias, till 6 AM', 'Aher Aher, out now', 'Your table is waiting'];
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12 6.4-.6 11.4-5.6 12-12z"/></svg>';
+  const run = a => { const one = a.map(t => `<span>${t}</span>${star}`).join(''); return `<div class="g">${one}</div><div class="g">${one}</div>`; };
+  $('.slg .a .rt').innerHTML = run(SA); $('.slg .b .rt').innerHTML = run(SB);
+
+  /* ---- song: load YouTube only on tap ---- */
+  $('#lite').addEventListener('click', e => { const b = e.currentTarget;
+    b.outerHTML = '<iframe class="lite on" src="https://www.youtube-nocookie.com/embed/GK63Ow57SZg?autoplay=1&rel=0" title="Wadih El Cheikh, Aher Aher" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    $('.song').classList.add('playing'); });
+
+  /* ---- motion ---- */
+  if (!RM) {
+    const hc = $('.hc'), hv = $('#hv'), po = $('#po'), sbg = $('.sbg'), song = $('.song');
+    let last = scrollY, vel = 0, raf = 0;
+    const frame = () => { raf = 0; const y = scrollY, h = innerHeight;
+      const p = Math.min(1, y / h); hc.style.transform = `translate3d(0,${p * 140}px,0)`; hc.style.opacity = 1 - p * 1.3;
+      const sc = 1.06 + p * .12; hv.style.scale = sc; po.style.scale = sc;
+      vel += ((y - last) - vel) * .2; last = y; document.documentElement.style.setProperty('--sk', Math.max(-8, Math.min(8, vel * .25)).toFixed(2) + 'deg');
+      const r = song.getBoundingClientRect(); sbg.style.transform = `translate3d(${((r.top / h) * 18).toFixed(2)}%,0,0)`;
+      if (Math.abs(vel) > .05) raf = requestAnimationFrame(frame); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(frame); }, { passive: true }); frame();
+    /* count up */
+    const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target);
+      e.target.querySelectorAll('b').forEach(b => { const m = b.textContent.match(/^([\d.]+)(.*)$/); if (!m) return; const to = +m[1], dec = (m[1].split('.')[1] || '').length, t0 = performance.now();
+        const st = t => { const k = Math.min(1, (t - t0) / 1600), ez = 1 - Math.pow(1 - k, 3); b.textContent = (to * ez).toFixed(dec) + m[2]; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }); }), { threshold: .5 });
+    $$('.nums').forEach(n => cio.observe(n));
+    /* magnetic buttons */
+    if (matchMedia('(pointer:fine)').matches) $$('.btn,.lite').forEach(b => {
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 10}px ${((e.clientY - r.top) / r.height - .5) * 8}px`; });
+      b.addEventListener('pointerleave', () => b.style.translate = ''); });
+  }
 
   /* ---- reservation ---- */
   const fd = $('#fd'), today = new Date(); fd.min = today.toISOString().slice(0, 10); fd.value = fd.min;

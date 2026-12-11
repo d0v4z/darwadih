@@ -61,6 +61,13 @@
 .its{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,100px)}
 .it{padding:22px 0;border-bottom:1px solid rgba(239,227,196,.08);break-inside:avoid}
 .it .r{display:flex;align-items:baseline;gap:12px}
+.it,.gh{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--k,0)*120ms)}
+.it.in,.gh.in{opacity:1;transform:none}
+.gh h2{transition:letter-spacing 1.2s var(--ease)}.gh:not(.in) h2{letter-spacing:.08em}
+.it .mi{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.it:hover .mi{transform:scale(1.08) rotate(-2deg);box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
+.it b{transition:color .3s}.it:hover b{color:var(--cr2)}
+@media (prefers-reduced-motion:reduce){.it,.gh{opacity:1!important;transform:none!important}}
 .it.hp{display:flex;gap:18px;align-items:flex-start}
 .it .tx{flex:1;min-width:0}
 .it .mi{flex:none;width:clamp(72px,7vw,96px);aspect-ratio:1;object-fit:cover;border-radius:14px;background:rgba(239,227,196,.06)}
@@ -171,8 +178,9 @@
       <p class="spn">${lang === 'ar' ? 'بالكاس أو بالقنينة · اسأل الجرسون عن الأسعار' : 'By the glass or by the bottle · ask your waiter for prices'}</p></section>`;
     if (!gs.length) h = `<p class="empty">${lang === 'ar' ? 'ما لقينا شي. جرّب كلمة تانية.' : 'Nothing found. Try another word.'}</p>`;
     $('#list').innerHTML = h;
-    $$('.pb').forEach(el => io.observe(el)); sync();
+    $$('.pb').forEach(el => io.observe(el)); $$('.gh,.it').forEach((el, i) => { el.style.setProperty('--k', i % 2); rio.observe(el); }); sync();
   }
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: .08, rootMargin: '0px 0px -6% 0px' });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tab = b.dataset.t; q = ''; $('#q').value = ''; history.replaceState(null, '', '#' + tab.toLowerCase()); draw();
     scrollTo({ top: $('#list').getBoundingClientRect().top + scrollY - 150, behavior: 'smooth' }); });
